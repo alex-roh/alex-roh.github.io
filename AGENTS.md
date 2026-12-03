@@ -13,5 +13,5 @@ Public personal blog (Astro site in `astro-site/`, theme history in `README.md`)
 - This repo is public: never put private content, credentials or personal information into content or build output.
 
 ## Deploy
-- GitHub Pages deploys only through Actions: pushing a commit that changes `astro-site/` to main makes `deploy-astro.yml` deploy.
-- If Actions is off, nothing deploys, so after pushing check that Pages updated.
+- GitHub Pages deploys through the workflow `.github/workflows/deploy-astro.yml`, which runs when a push to main changes `astro-site/`.
+- GitHub Actions is currently off for this repo, so a push does not deploy by itself. After pushing, check whether Pages updated.
