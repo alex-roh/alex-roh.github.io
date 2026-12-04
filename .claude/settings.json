@@ -3,29 +3,5 @@
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "300000",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
-  "enableArtifact": false,
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 15,
-            "command": "node -e \"(async()=>{const f=require('fs'),p=require('path'),v=process.env,d=p.join(require('os').homedir(),'.agent-kit'),tool=process.argv[1]||'claude',why=[];let input='',cwd=process.cwd();try{input=f.readFileSync(0,'utf8');cwd=JSON.parse(input).cwd||cwd}catch{}globalThis.kitInput=input;const read=a=>{try{const t=f.readFileSync(a,'utf8');return t.trim()?t:''}catch{return ''}};const run=(t,from)=>{if(!t)return false;try{(0,eval)('(function(){'+t+String.fromCharCode(10)+'})()');return true}catch(x){why.push(from+': '+String(x&&x.message||x).slice(0,60));return false}};const laptop=()=>{if(v.AGENT_KIT_DIR)return read(p.join(v.AGENT_KIT_DIR,'start.js'));for(let x=p.resolve(cwd);;x=p.dirname(x)){const t=read(p.join(x,'agent-kit','start.js'));if(t)return t;if(x===p.dirname(x))break}const y=read(p.join(d,'dir')).trim();return y?read(p.join(y,'start.js')):''};if(run(laptop(),'agent-kit folder')||run(read(p.join(d,'start.js')),'~/.agent-kit/start.js'))return;if(v.AGENT_KIT_URL){try{const r=await fetch(v.AGENT_KIT_URL+'/file/start.js',{headers:v.AGENT_KIT_TOKEN?{authorization:'Bearer '+v.AGENT_KIT_TOKEN}:{},signal:AbortSignal.timeout(5000)});const t=r.ok?await r.text():'';if(!r.ok)why.push('server answered '+r.status);if(t&&run(t,'downloaded start.js')){try{f.mkdirSync(d,{recursive:true});f.writeFileSync(p.join(d,'start.js'),t)}catch{}return}}catch(x){why.push('download: '+String(x&&x.message||x).slice(0,60))}}else why.push('no agent-kit folder, no ~/.agent-kit/start.js, no AGENT_KIT_URL');const m='!!! ['+String.fromCharCode(44277,53685,32,44508,52825)+'] '+String.fromCharCode(47803,32,48155,51020)+' / common rules NOT loaded ('+why.join('; ')+'). Tell the user at the very top of your first reply.';process.stdout.write((tool==='codex'?JSON.stringify({hookSpecificOutput:{hookEventName:'SessionStart',additionalContext:m}}):m)+String.fromCharCode(10))})().catch(()=>{});\" claude"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "timeout": 5,
-            "command": "F=~/.agent-kit/hook.mjs; [ -f \"$F\" ] || exit 0; node \"$F\" claude"
-          }
-        ]
-      }
-    ]
-  }
+  "enableArtifact": false
 }
